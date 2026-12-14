@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { count, desc, eq } from "drizzle-orm";
+import { count, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import * as s from "@/lib/db/schema";
-import { SAMPLE_REVIEW_EMAIL } from "@/lib/db/seed-data";
+import { SAMPLE_REVIEW_EMAILS } from "@/lib/db/seed-data";
 import { formatDateTime } from "@/lib/format";
 import { deleteReview, deleteSampleReviews, setReviewPublished } from "../../actions";
 import { AdminTitle, Badge, FilterLinks, Panel } from "../ui";
@@ -20,7 +20,7 @@ export default async function ReviewsAdmin({ searchParams }: { searchParams: Pro
       .where(status === "all" ? undefined : eq(s.reviews.isPublished, status === "published"))
       .orderBy(desc(s.reviews.createdAt))
       .limit(200),
-    db.select({ n: count() }).from(s.reviews).where(eq(s.reviews.authorEmail, SAMPLE_REVIEW_EMAIL)),
+    db.select({ n: count() }).from(s.reviews).where(inArray(s.reviews.authorEmail, SAMPLE_REVIEW_EMAILS)),
   ]);
 
   return (
@@ -57,7 +57,7 @@ export default async function ReviewsAdmin({ searchParams }: { searchParams: Pro
                   <Link href={`/experiences/${slug}`} className="text-moss" target="_blank">
                     {title}
                   </Link>{" "}
-                  · {formatDateTime(r.createdAt)} {r.authorEmail === SAMPLE_REVIEW_EMAIL && "· sample"}
+                  · {formatDateTime(r.createdAt)} {SAMPLE_REVIEW_EMAILS.includes(r.authorEmail ?? "") && "· sample"}
                 </span>
               </p>
               <p className="mt-2 text-[0.95rem]">{r.body}</p>

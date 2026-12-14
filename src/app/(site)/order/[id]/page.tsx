@@ -33,7 +33,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
         order = (await getOrder(id))!;
       }
     } catch (err) {
-      console.error("[cadeau] stripe session check failed", err);
+      console.error("[joyeu] stripe session check failed", err);
     }
   }
 

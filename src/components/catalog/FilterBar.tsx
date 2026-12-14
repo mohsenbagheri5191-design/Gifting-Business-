@@ -44,7 +44,8 @@ export function FilterBar({
   const groups = ["For her", "For him", "Together", "For kids"] as const;
 
   return (
-    <div className={cn("sticky top-[7.6rem] z-20 -mx-4 border-y border-line bg-linen/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-[1.5rem] sm:border sm:px-4", pending && "opacity-80")}>
+    // A plain bar that stays where it is in the page (it used to stick under the header while scrolling).
+    <div className={cn("-mx-4 border-y border-line bg-paper px-4 py-3 sm:mx-0 sm:rounded-[1.5rem] sm:border sm:px-4", pending && "opacity-80")}>
       <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-cols-6 lg:overflow-visible">
         <span className="hidden shrink-0 items-center gap-2 pl-1 pr-2 text-sm font-semibold text-ink-soft sm:flex lg:hidden">
           <SlidersHorizontal className="h-4 w-4" /> Filter

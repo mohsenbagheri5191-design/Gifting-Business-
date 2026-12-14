@@ -109,23 +109,23 @@ export function GiftBoxView() {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="sticky top-32 rounded-[2rem] bg-moss p-8 text-linen">
-              <p className="text-sm text-linen/75">Gift value</p>
+            <div className="sticky top-32 rounded-[2rem] bg-moss p-8 text-on-moss">
+              <p className="text-sm text-on-moss/75">Gift value</p>
               <p className="mt-1 font-display text-5xl">{formatMoney(valueCents)}</p>
-              <p className="mt-3 text-sm leading-relaxed text-linen/80">
+              <p className="mt-3 text-sm leading-relaxed text-on-moss/80">
                 {lines.length > 1
                   ? `${lines.length} experiences to choose from — you pay only for the most expensive.`
                   : "Add more ideas to this gift at no extra cost — you pay only for the most expensive."}
               </p>
               <div className="mt-6 flex gap-1.5" aria-hidden>
                 {Array.from({ length: rules.maxGiftItems }).map((_, i) => (
-                  <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < lines.length ? "bg-linen" : "bg-linen/20")} />
+                  <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < lines.length ? "bg-on-moss" : "bg-on-moss/20")} />
                 ))}
               </div>
               <Link href="/checkout" className="btn btn-light mt-7 w-full">
                 Choose packaging <ArrowRight className="h-4 w-4" />
               </Link>
-              <p className="mt-4 text-center text-xs text-linen/60">Packaging and delivery are chosen next.</p>
+              <p className="mt-4 text-center text-xs text-on-moss/60">Packaging and delivery are chosen next.</p>
             </div>
           </aside>
         </div>

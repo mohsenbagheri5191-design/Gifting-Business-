@@ -22,7 +22,7 @@ export function Td({ children, className }: { children?: React.ReactNode; classN
 }
 
 export function Badge({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "good" | "warn" | "bad" }) {
-  const t = { neutral: "bg-sand text-ink-soft", good: "bg-sage-mist text-moss", warn: "bg-clay-mist text-clay-deep", bad: "bg-clay text-white" }[tone];
+  const t = { neutral: "bg-sand text-ink-soft", good: "bg-sage-mist text-moss", warn: "bg-clay-mist text-clay-deep", bad: "bg-clay text-on-clay" }[tone];
   return <span className={cn("inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold", t)}>{children}</span>;
 }
 
@@ -33,7 +33,7 @@ export function FilterLinks({ base, current, options }: { base: string; current?
         <Link
           key={value}
           href={value ? `${base}?status=${value}` : base}
-          className={cn("rounded-full border px-3.5 py-1.5 text-sm", (current ?? "") === value ? "border-moss bg-moss text-linen" : "border-line bg-paper hover:border-sage")}
+          className={cn("rounded-full border px-3.5 py-1.5 text-sm", (current ?? "") === value ? "border-moss bg-moss text-on-moss" : "border-line bg-paper hover:border-sage")}
         >
           {label}
         </Link>

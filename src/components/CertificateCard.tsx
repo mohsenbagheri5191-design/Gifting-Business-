@@ -1,11 +1,11 @@
-import { LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { formatCode } from "@/lib/codes";
 import { formatDate } from "@/lib/format";
 import { site } from "@/lib/config";
 import { cn } from "@/lib/ui";
 
 /**
- * The Cadeau certificate — used for the e-certificate, the printed card,
+ * The JOYEÛ certificate — used for the e-certificate, the printed card,
  * the order confirmation and the checkout preview.
  */
 export function CertificateCard({
@@ -38,10 +38,7 @@ export function CertificateCard({
 
       <div className="relative">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-moss">
-            <LogoMark className="h-7" />
-            <span className="mr-[-0.26em] font-display text-[1.05rem] uppercase leading-none tracking-[0.26em]">{site.name}</span>
-          </span>
+          <Logo small />
           <span className="eyebrow">Gift certificate</span>
         </div>
 

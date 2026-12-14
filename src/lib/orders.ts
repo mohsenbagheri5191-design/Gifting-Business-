@@ -150,7 +150,7 @@ async function createGiftOrder(input: z.output<typeof giftOrderSchema>): Promise
     }
   }
 
-  const totals = giftOrderTotals(lines, input.packaging, input.deliveryMethod);
+  const totals = giftOrderTotals(lines, input.packaging, input.deliveryMethod, ship?.postalCode);
   const order = await insertOrder(
     {
       mode: "gift",

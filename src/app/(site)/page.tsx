@@ -150,9 +150,9 @@ export default async function HomePage() {
                 <Img src={c.image} alt="" sizes="(min-width:1024px) 25vw, 50vw" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-forest/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-linen">
+              <div className="absolute inset-x-0 bottom-0 p-5 text-on-forest">
                 <p className="font-display text-2xl leading-tight">{c.name}</p>
-                <p className="mt-1 text-sm text-linen/80">{c.tagline}</p>
+                <p className="mt-1 text-sm text-on-forest/80">{c.tagline}</p>
               </div>
             </Link>
           ))}
@@ -172,7 +172,7 @@ export default async function HomePage() {
             <div className="rounded-[2rem] bg-paper p-8 sm:p-12">
               <BoxColorPicker />
               <ul className="mx-auto mt-8 max-w-sm space-y-2 text-[0.95rem] text-ink-soft">
-                {["Linen-textured box with cotton ribbon", "Letterpress card with their 14-character code", "Your message, printed on a separate card", "Same-day courier in Toronto, or Xpresspost across Canada"].map((t) => (
+                {["Linen-textured box with cotton ribbon", "Letterpress card with their 14-character code", "Your message, printed on a separate card", "Free same-day courier in Toronto, or Xpresspost across Canada"].map((t) => (
                   <li key={t} className="flex gap-2">
                     <Check className="mt-1 h-4 w-4 shrink-0 text-sage" /> {t}
                   </li>
@@ -195,11 +195,11 @@ export default async function HomePage() {
       </section>
 
       {/* -------------------------------------------------------- benefits */}
-      <section className="relative overflow-hidden bg-forest py-24 text-linen">
+      <section className="relative overflow-hidden bg-forest py-24 text-on-forest">
         <div className="container-page">
           <div className="mb-12 max-w-2xl">
-            <p className="eyebrow !text-sage">Why Cadeau</p>
-            <h2 className="mt-3 text-[2.1rem] text-linen sm:text-5xl">Thoughtful by design</h2>
+            <p className="eyebrow !text-sage">Why JOYEÛ</p>
+            <h2 className="mt-3 text-[2.1rem] text-on-forest sm:text-5xl">Thoughtful by design</h2>
           </div>
           <Benefits dark />
         </div>
@@ -216,7 +216,7 @@ export default async function HomePage() {
                 <Stars value={stats.average} size={22} />
               </span>
             }
-            description={`From ${stats.count} reviews by people who gave — and received — a Cadeau.`}
+            description={`From ${stats.count} reviews by people who gave — and received — a JOYEÛ gift.`}
             action={{ href: "/reviews", label: "Read all reviews" }}
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -251,12 +251,12 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
-        <div className="relative overflow-hidden rounded-[2rem] bg-forest text-linen">
+        <div className="relative overflow-hidden rounded-[2rem] bg-forest text-on-forest">
           <Img src={IMG.teamMeeting} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" sizes="(min-width:1024px) 50vw, 100vw" />
           <div className="relative p-9 sm:p-12">
             <p className="eyebrow !text-sage">For teams</p>
-            <h2 className="mt-3 text-4xl text-linen">Corporate gifts people actually use</h2>
-            <p className="mt-3 max-w-md text-linen/80">Reward, thank and celebrate with experiences — branded certificates, bulk codes and one invoice.</p>
+            <h2 className="mt-3 text-4xl text-on-forest">Corporate gifts people actually use</h2>
+            <p className="mt-3 max-w-md text-on-forest/80">Reward, thank and celebrate with experiences — branded certificates, bulk codes and one invoice.</p>
             <Link href="/corporate" className="btn btn-light mt-7">
               Corporate gifting <ArrowRight className="h-4 w-4" />
             </Link>
@@ -278,7 +278,7 @@ export default async function HomePage() {
                 The best gifts aren&apos;t things — they&apos;re moments. A tasting menu at the chef&apos;s counter, a sunset sail past the Toronto Islands, an afternoon at the pottery wheel: experiences become stories, and stories are what people keep.
               </p>
               <p>
-                Cadeau makes giving them simple. Instead of guessing, add up to {rules.maxGiftItems} experiences to one gift. You pay only for the most expensive one, and the person you&apos;re celebrating chooses the one that suits them — or swaps it for anything else up to the gift&apos;s value.
+                JOYEÛ makes giving them simple. Instead of guessing, add up to {rules.maxGiftItems} experiences to one gift. You pay only for the most expensive one, and the person you&apos;re celebrating chooses the one that suits them — or swaps it for anything else up to the gift&apos;s value.
               </p>
             </div>
             <div>
@@ -298,16 +298,16 @@ export default async function HomePage() {
 
 function PromoTile() {
   return (
-    <div className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-moss p-8 text-linen">
+    <div className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-moss p-8 text-on-moss">
       <svg className="absolute -right-16 -top-10 h-72 w-72 text-sage/35" viewBox="0 0 200 200" aria-hidden>
         <path fill="currentColor" d="M48.9,-61.5C61.6,-49.2,69.1,-32.4,72.5,-14.7C75.9,3,75.2,21.6,66.8,35.6C58.4,49.6,42.3,59,25.2,65.9C8.1,72.8,-10,77.2,-27.4,72.8C-44.8,68.3,-61.5,55,-70.1,37.8C-78.7,20.6,-79.2,-0.5,-72.6,-18.6C-66,-36.7,-52.3,-51.8,-36.9,-63.4C-21.5,-75,-4.4,-83.1,12.4,-80.6C29.2,-78.1,36.2,-73.8,48.9,-61.5Z" transform="translate(100 100)" />
       </svg>
-      <svg className="absolute right-8 top-8 h-16 w-16 text-linen/80" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+      <svg className="absolute right-8 top-8 h-16 w-16 text-on-moss/80" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
         <rect x="10" y="26" width="44" height="30" rx="3" />
         <path d="M6 18h52v8H6zM32 18v38M32 18c-6-10-18-10-16-2 1 4 10 3 16 2Zm0 0c6-10 18-10 16-2-1 4-10 3-16 2Z" />
       </svg>
       <p className="relative font-display text-[2rem] leading-tight">Can&apos;t decide? Don&apos;t.</p>
-      <p className="relative mt-3 text-linen/80">
+      <p className="relative mt-3 text-on-moss/80">
         Add up to {rules.maxGiftItems} experiences to one gift. They choose the one they love — you pay for one.
       </p>
       <Link href="/how-it-works" className="btn btn-light relative mt-6 self-start">
@@ -319,7 +319,7 @@ function PromoTile() {
 
 function RotatingBadge() {
   return (
-    <div className="relative grid h-32 w-32 place-items-center rounded-full bg-clay text-white shadow-lg">
+    <div className="relative grid h-32 w-32 place-items-center rounded-full bg-clay text-on-clay shadow-lg">
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-[spin_24s_linear_infinite]" aria-hidden>
         <defs>
           <path id="circle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />

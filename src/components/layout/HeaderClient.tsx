@@ -64,15 +64,15 @@ export function HeaderClient({ categories }: { categories: Cat[] }) {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-moss text-linen">
+      <div className="bg-moss text-on-moss">
         <div className="container-page flex h-9 items-center justify-center gap-6 text-[0.78rem] tracking-wide sm:justify-between">
           <p className="truncate">
-            Up to {rules.maxGiftItems} experiences in one gift — <span className="text-sage-mist">you pay for just one</span>
+            Up to {rules.maxGiftItems} experiences in one gift — <span className="font-semibold">you pay for just one</span>
           </p>
           <p className="hidden items-center gap-5 sm:flex">
             <span>{rules.certificateValidMonths > 0 ? `Valid ${rules.certificateValidMonths} months` : "Gifts never expire"}</span>
             <span className="opacity-40">·</span>
-            <span>E-certificates in minutes</span>
+            <span>Free delivery in Toronto</span>
             <span className="opacity-40">·</span>
             <Link href="/redeem" className="underline-offset-4 hover:underline">
               Redeem a gift
@@ -86,7 +86,7 @@ export function HeaderClient({ categories }: { categories: Cat[] }) {
           <button className="-ml-2 grid h-11 w-11 place-items-center rounded-full hover:bg-sand lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)}>
             <Menu className="h-5 w-5" />
           </button>
-          <Link href="/" aria-label="Cadeau — home" className="shrink-0">
+          <Link href="/" aria-label="JOYEÛ — home" className="shrink-0">
             <Logo />
           </Link>
 
@@ -124,12 +124,12 @@ export function HeaderClient({ categories }: { categories: Cat[] }) {
             </button>
             <Link href="/wishlist" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-sand sm:grid" aria-label={`Wishlist (${wishCount})`}>
               <Heart className="h-5 w-5" strokeWidth={1.7} />
-              {wishCount > 0 && <span className="absolute right-1.5 top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-clay px-1 text-[10px] font-bold text-white">{wishCount}</span>}
+              {wishCount > 0 && <span className="absolute right-1.5 top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-clay px-1 text-[10px] font-bold text-on-clay">{wishCount}</span>}
             </Link>
             <Link href="/gift-box" className="relative flex h-11 items-center gap-2 rounded-full pl-3 pr-3 hover:bg-sand" aria-label={`Your gift (${giftCount} experiences)`}>
               <Gift className="h-5 w-5" strokeWidth={1.7} />
               <span className="hidden text-[0.95rem] sm:inline">Your gift</span>
-              {giftCount > 0 && <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-moss px-1 text-[11px] font-bold text-linen">{giftCount}</span>}
+              {giftCount > 0 && <span className="grid h-[20px] min-w-[20px] place-items-center rounded-full bg-moss px-1 text-[11px] font-bold text-on-moss">{giftCount}</span>}
             </Link>
           </div>
         </div>

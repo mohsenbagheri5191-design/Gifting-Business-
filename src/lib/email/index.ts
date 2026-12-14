@@ -3,6 +3,7 @@ import { and, asc, eq, lte } from "drizzle-orm";
 import { getDb, type DB, type Tx } from "../db";
 import { emails } from "../db/schema";
 import { site } from "../config";
+import { brandEmailHtml, getAppearance } from "../appearance";
 import type { EmailContent } from "./templates";
 
 /**
@@ -32,11 +33,13 @@ export async function queueEmail(
     redemptionId?: number | null;
   },
 ) {
+  // Brand colours and logo are filled in now, so the stored email looks as it did when it was written.
+  const appearance = await getAppearance({ exec });
   await exec.insert(emails).values({
     kind: e.kind,
     toAddress: e.to,
     subject: e.subject,
-    html: e.html,
+    html: brandEmailHtml(e.html, appearance),
     text: e.text,
     status: "scheduled",
     scheduledFor: e.scheduledFor ?? new Date(),

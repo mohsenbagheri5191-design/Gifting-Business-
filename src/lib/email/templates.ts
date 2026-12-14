@@ -4,16 +4,18 @@ import { formatDate, formatMoney } from "../format";
 
 /* Email-safe design: tables, inline styles. Email clients rarely load web fonts,
    so the display face falls back to the closest humanist sans on each device. */
+/* Colours follow the theme (Admin → Appearance): {{c:<token>}} is filled in when the email is queued. */
 const C = {
-  bg: "#F4EFE6",
-  card: "#FBF8F2",
-  ink: "#1F241E",
-  soft: "#4B4F46",
-  muted: "#7A7468",
-  line: "#E2D9C9",
-  moss: "#3F4A36",
-  clay: "#96593A",
-  sand: "#EDE5D7",
+  bg: "{{c:linen}}",
+  card: "{{c:paper}}",
+  ink: "{{c:ink}}",
+  soft: "{{c:ink-soft}}",
+  muted: "{{c:muted}}",
+  line: "{{c:line}}",
+  moss: "{{c:moss}}",
+  onMoss: "{{c:on-moss}}",
+  clay: "{{c:clay-deep}}",
+  sand: "{{c:sand}}",
 };
 const display = "'Tenor Sans', 'Gill Sans', 'Gill Sans MT', Optima, 'Trebuchet MS', Helvetica, Arial, sans-serif";
 const sans = "Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif";
@@ -31,7 +33,7 @@ function layout(preheader: string, body: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg};padding:32px 12px;">
 <tr><td align="center">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
-    <tr><td style="padding:0 8px 20px;font-family:${display};font-size:19px;color:${C.moss};letter-spacing:6px;text-transform:uppercase;">${esc(site.name)}</td></tr>
+    <tr><td style="padding:0 8px 20px;font-family:${display};font-size:19px;color:${C.moss};letter-spacing:6px;text-transform:uppercase;">{{brand}}</td></tr>
     <tr><td style="background:${C.card};border:1px solid ${C.line};border-radius:20px;padding:36px 32px;font-family:${sans};color:${C.ink};font-size:15px;line-height:1.6;">
       ${body}
     </td></tr>
@@ -47,7 +49,7 @@ const h1 = (t: string) => `<h1 style="margin:0 0 12px;font-family:${display};fon
 const p = (t: string) => `<p style="margin:0 0 14px;">${t}</p>`;
 const button = (href: string, label: string) =>
   `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td style="background:${C.moss};border-radius:999px;">
-   <a href="${href}" style="display:inline-block;padding:14px 28px;font-family:${sans};font-size:15px;color:#F4EFE6;text-decoration:none;font-weight:600;">${esc(label)}</a></td></tr></table>`;
+   <a href="${href}" style="display:inline-block;padding:14px 28px;font-family:${sans};font-size:15px;color:${C.onMoss};text-decoration:none;font-weight:600;">${esc(label)}</a></td></tr></table>`;
 const codeBlock = (code: string) =>
   `<div style="margin:18px 0;padding:18px;border:1px dashed ${C.clay};border-radius:14px;background:${C.sand};text-align:center;">
     <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};">Your gift code</div>
@@ -78,10 +80,10 @@ export function certificateEmail(args: {
   const certUrl = `${site.url}/certificate/${args.code}`;
   const choice = args.items.length > 1 ? `a choice of ${args.items.length} experiences` : "an experience";
   const subject = args.toBuyer
-    ? `Your Cadeau gift for ${args.recipientName} is ready`
-    : `${args.fromName} sent you a Cadeau`;
+    ? `Your JOYEÛ gift for ${args.recipientName} is ready`
+    : `${args.fromName} sent you a JOYEÛ gift`;
   const intro = args.toBuyer
-    ? p(`Here is the Cadeau for <strong>${esc(args.recipientName)}</strong>. Print it, forward this email, or share the link below — it's all they need.`)
+    ? p(`Here is the JOYEÛ gift for <strong>${esc(args.recipientName)}</strong>. Print it, forward this email, or share the link below — it's all they need.`)
     : p(`<strong>${esc(args.fromName)}</strong> has given you ${choice}. Choose the one you love, pick a date, and we'll take care of the rest.`);
   const message = args.message
     ? `<div style="margin:18px 0;padding:18px 20px;border-left:3px solid ${C.clay};background:${C.bg};font-family:${display};font-size:17px;line-height:1.5;color:${C.soft};">“${esc(args.message)}”<div style="font-family:${sans};font-size:13px;margin-top:8px;color:${C.muted};">— ${esc(args.fromName)}</div></div>`
@@ -104,7 +106,7 @@ export function certificateEmail(args: {
      ${p(`<a href="${certUrl}" style="color:${C.moss};">View or print the certificate</a>`)}`,
   );
   const text = [
-    args.toBuyer ? `Your Cadeau gift for ${args.recipientName} is ready.` : `${args.fromName} sent you a Cadeau.`,
+    args.toBuyer ? `Your JOYEÛ gift for ${args.recipientName} is ready.` : `${args.fromName} sent you a JOYEÛ gift.`,
     args.message ? `\n“${args.message}” — ${args.fromName}\n` : "",
     `${args.items.length > 1 ? "Choose one of:" : "Your experience:"}`,
     ...args.items.map((i) => `- ${i.title} (${i.optionLabel}, ${i.duration})`),

@@ -7,7 +7,9 @@
  * Photos: Unsplash (free to use under the Unsplash License).
  */
 
-export const SAMPLE_REVIEW_EMAIL = "sample-review@cadeau.example";
+export const SAMPLE_REVIEW_EMAIL = "sample-review@joyeu.example";
+/** Every marker the sample reviews have carried (earlier builds used other names), so all are recognised. */
+export const SAMPLE_REVIEW_EMAILS = [SAMPLE_REVIEW_EMAIL, "sample-review@cadeau.example", "sample-review@keepsake.example"];
 
 const U = (id: string) => `https://images.unsplash.com/photo-${id}`;
 

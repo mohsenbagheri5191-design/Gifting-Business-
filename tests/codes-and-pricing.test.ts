@@ -40,9 +40,16 @@ describe("pricing", () => {
   });
 
   it("adds packaging and delivery on top", () => {
-    const t = giftOrderTotals([{ priceCents: 9500 }, { priceCents: 24000 }], "box", "courier");
-    expect(t).toEqual({ certificateValueCents: 24000, packagingFeeCents: 1500, deliveryFeeCents: 2000, totalCents: 27500 });
+    const t = giftOrderTotals([{ priceCents: 9500 }, { priceCents: 24000 }], "box", "post", "K1A 0B1");
+    expect(t).toEqual({ certificateValueCents: 24000, packagingFeeCents: 1500, deliveryFeeCents: 1500, totalCents: 27000 });
     expect(giftOrderTotals([{ priceCents: 9500 }], "ecert", "email").totalCents).toBe(9500);
+  });
+
+  it("delivers free within Toronto, whichever method", () => {
+    expect(giftOrderTotals([{ priceCents: 24000 }], "box", "courier", "M5V 2T6").deliveryFeeCents).toBe(0);
+    expect(giftOrderTotals([{ priceCents: 24000 }], "box", "post", "m4c1b5").deliveryFeeCents).toBe(0);
+    expect(giftOrderTotals([{ priceCents: 24000 }], "box", "post", "L5B 1M2").deliveryFeeCents).toBe(1500);
+    expect(giftOrderTotals([{ priceCents: 24000 }], "box", "pickup").deliveryFeeCents).toBe(0);
   });
 
   it("splits a choice between balance and top-up", () => {

@@ -321,6 +321,18 @@ export const emails = pgTable(
   (t) => [index("emails_due_idx").on(t.status, t.scheduledFor)],
 );
 
+/* ----------------------------------------------------------------- settings */
+
+/**
+ * Site-wide settings edited in Admin → Appearance, one JSON value per key:
+ * "appearance" (theme colours, logo options) and "logo:<slot>" (an uploaded logo file).
+ */
+export const settings = pgTable("settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").notNull(),
+  updatedAt: updatedAt(),
+});
+
 /* ---------------------------------------------------------------- relations */
 
 export const experiencesRelations = relations(experiences, ({ many, one }) => ({

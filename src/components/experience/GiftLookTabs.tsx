@@ -21,7 +21,7 @@ export function GiftLookTabs({ certificate }: { certificate: React.ReactNode }) 
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={cn("rounded-full px-6 py-2.5 text-sm font-semibold transition", tab === id ? "bg-moss text-linen" : "text-ink-soft hover:text-ink")}
+            className={cn("rounded-full px-6 py-2.5 text-sm font-semibold transition", tab === id ? "bg-moss text-on-moss" : "text-ink-soft hover:text-ink")}
           >
             {label}
           </button>
@@ -35,7 +35,7 @@ export function GiftLookTabs({ certificate }: { certificate: React.ReactNode }) 
             <p className="mt-4 text-ink-soft">
               A linen-textured box in your choice of five colourways, tied with cotton ribbon. Inside: a letterpress certificate card with their 14-character code, the experiences you chose, and your message printed on a separate card.
             </p>
-            <p className="mt-4 text-ink-soft">Same-day courier in Toronto, Canada Post Xpresspost anywhere in Canada, or pick it up from our studio.</p>
+            <p className="mt-4 text-ink-soft">Free same-day courier in Toronto, Canada Post Xpresspost anywhere in Canada (free to Toronto addresses), or pick it up from our studio.</p>
           </div>
         </div>
       ) : (

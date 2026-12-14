@@ -55,7 +55,7 @@ export function HelpWidget() {
       )}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="ml-auto flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-forest text-linen shadow-[0_18px_40px_-18px_rgba(31,36,30,0.8)] transition hover:bg-moss-deep sm:h-14 sm:w-auto sm:px-5"
+        className="ml-auto flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-forest text-on-forest shadow-[0_18px_40px_-18px_rgba(31,36,30,0.8)] transition hover:bg-moss-deep sm:h-14 sm:w-auto sm:px-5"
         aria-expanded={open}
         aria-label={open ? "Close help" : "Questions? Get help"}
       >

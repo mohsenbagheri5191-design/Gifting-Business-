@@ -9,8 +9,8 @@ export type Tx = Parameters<Parameters<DB["transaction"]>[0]>[0];
 export { schema };
 
 type Holder = { promise?: Promise<{ db: DB; close: () => Promise<void> }> };
-const holder = globalThis as unknown as { __cadeauDb?: Holder };
-holder.__cadeauDb ??= {};
+const holder = globalThis as unknown as { __joyeuDb?: Holder };
+holder.__joyeuDb ??= {};
 
 const migrationsFolder = path.join(process.cwd(), "drizzle");
 /** Any fixed number: serializes first-start setup when several servers boot at once. */
@@ -34,7 +34,7 @@ function netlifyDatabaseUrl(): string | undefined {
  * then filled with the sample Toronto experiences (disable with SEED_SAMPLE_DATA=false).
  */
 export function getDb(): Promise<DB> {
-  const h = holder.__cadeauDb!;
+  const h = holder.__joyeuDb!;
   h.promise ??= connect().catch((err) => {
     h.promise = undefined;
     throw err;
@@ -43,7 +43,7 @@ export function getDb(): Promise<DB> {
 }
 
 export async function closeDb() {
-  const h = holder.__cadeauDb!;
+  const h = holder.__joyeuDb!;
   if (!h.promise) return;
   const c = await h.promise;
   h.promise = undefined;
@@ -149,10 +149,10 @@ async function connectPglite() {
   const { PGlite } = await import("@electric-sql/pglite");
   const { drizzle } = await import("drizzle-orm/pglite");
   // On serverless hosts only /tmp is writable — and it is wiped regularly, so data is temporary there.
-  const defaultDir = isServerless ? "/tmp/cadeau-pglite" : path.join(process.cwd(), ".data", "pglite");
+  const defaultDir = isServerless ? "/tmp/joyeu-pglite" : path.join(process.cwd(), ".data", "pglite");
   const dir = process.env.PGLITE_DIR ?? defaultDir;
   if (isServerless && !process.env.PGLITE_DIR) {
-    console.warn("[cadeau] No database configured: using a temporary database. Orders will be lost — connect Postgres before taking real orders.");
+    console.warn("[joyeu] No database configured: using a temporary database. Orders will be lost — connect Postgres before taking real orders.");
   }
   let client: InstanceType<typeof PGlite>;
   if (dir === "memory://") {

@@ -1,7 +1,20 @@
-import { delivery, packaging, type DeliveryId, type PackagingId } from "./config";
+import { delivery, freeDeliveryZone, packaging, type DeliveryId, type PackagingId } from "./config";
+
+/** True when a postal code is inside the free-delivery zone (the City of Toronto by default). */
+export function isInFreeDeliveryZone(postalCode: string | null | undefined): boolean {
+  const pc = (postalCode ?? "").replace(/\s+/g, "").toUpperCase();
+  return pc.length > 0 && freeDeliveryZone.postalPrefixes.some((p) => pc.startsWith(p.toUpperCase()));
+}
+
+/** The delivery fee for a method and destination: free inside the free-delivery zone. */
+export function deliveryFeeCents(deliveryId: DeliveryId, postalCode?: string | null): number {
+  const method = delivery[deliveryId];
+  if (method.needsAddress && isInFreeDeliveryZone(postalCode)) return 0;
+  return method.priceCents;
+}
 
 /**
- * The core Cadeau rule (same as bodo): a gift can hold several experiences,
+ * The core JOYEÛ rule (same as bodo): a gift can hold several experiences,
  * and the giver pays only for the most expensive one. That price becomes the
  * certificate's value.
  */
@@ -20,10 +33,11 @@ export function giftOrderTotals(
   items: { priceCents: number }[],
   pack: PackagingId,
   deliveryId: DeliveryId,
+  postalCode?: string | null,
 ): OrderTotals {
   const value = certificateValueCents(items);
   const packagingFee = packaging[pack].priceCents;
-  const deliveryFee = delivery[deliveryId].priceCents;
+  const deliveryFee = deliveryFeeCents(deliveryId, postalCode);
   return {
     certificateValueCents: value,
     packagingFeeCents: packagingFee,

@@ -5,9 +5,11 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { checkPassword, endAdminSession, requireAdmin, startAdminSession } from "@/lib/admin-auth";
+import { LOGO_SLOTS, MAX_LOGO_BYTES, removeLogoFile, saveAppearance, saveLogoFile, sniffLogoType, svgLooksUnsafe, type LogoSlot } from "@/lib/appearance";
+import { cleanColors } from "@/lib/theme";
 import { getDb } from "@/lib/db";
 import * as s from "@/lib/db/schema";
-import { SAMPLE_REVIEW_EMAIL } from "@/lib/db/seed-data";
+import { SAMPLE_REVIEW_EMAILS } from "@/lib/db/seed-data";
 import { dispatchDueEmails, queueEmail } from "@/lib/email";
 import { certificateEmail } from "@/lib/email/templates";
 import { LIMITS, clientIp, take } from "@/lib/rate-limit";
@@ -148,7 +150,7 @@ export async function deleteReview(formData: FormData) {
 export async function deleteSampleReviews() {
   await requireAdmin();
   const db = await getDb();
-  const removed = await db.delete(s.reviews).where(eq(s.reviews.authorEmail, SAMPLE_REVIEW_EMAIL)).returning();
+  const removed = await db.delete(s.reviews).where(inArray(s.reviews.authorEmail, SAMPLE_REVIEW_EMAILS)).returning();
   for (const id of new Set(removed.map((r) => r.experienceId))) await refreshRating(id);
   revalidatePath("/admin/reviews");
   revalidatePath("/admin");
@@ -267,6 +269,46 @@ export async function toggleExperience(formData: FormData) {
     .set({ isActive: formData.get("active") === "true" })
     .where(eq(s.experiences.id, Number(formData.get("id"))));
   revalidatePath("/admin/experiences");
+}
+
+/* ------------------------------------------------------------- appearance */
+
+export type AppearanceInput = { colors: Record<string, string>; showName: boolean; logoHeight: number; whiteOnDark: boolean };
+
+export async function saveAppearanceSettings(input: AppearanceInput): Promise<{ ok: true } | { error: string }> {
+  await requireAdmin();
+  await saveAppearance({
+    colors: cleanColors(input?.colors),
+    showName: input?.showName === true,
+    logoHeight: Number(input?.logoHeight),
+    whiteOnDark: input?.whiteOnDark !== false,
+  });
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function uploadLogo(formData: FormData): Promise<{ ok: true } | { error: string }> {
+  await requireAdmin();
+  const slot = String(formData.get("slot") ?? "") as LogoSlot;
+  if (!LOGO_SLOTS.includes(slot)) return { error: "Unknown logo slot." };
+  const file = formData.get("file");
+  if (!(file instanceof Blob) || file.size === 0) return { error: "Please choose an image file." };
+  if (file.size > MAX_LOGO_BYTES) return { error: "That file is over 1 MB. Please use a smaller image (PNG, SVG, WebP or JPG)." };
+  const bytes = Buffer.from(await file.arrayBuffer());
+  const type = sniffLogoType(bytes);
+  if (!type) return { error: "Please upload a PNG, SVG, WebP or JPG image." };
+  if (type === "image/svg+xml" && svgLooksUnsafe(bytes)) return { error: "This SVG contains scripts or embedded content. Please export a plain SVG, or use PNG." };
+  await saveLogoFile(slot, type, bytes);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function removeLogo(slot: string): Promise<{ ok: true } | { error: string }> {
+  await requireAdmin();
+  if (!LOGO_SLOTS.includes(slot as LogoSlot)) return { error: "Unknown logo slot." };
+  await removeLogoFile(slot as LogoSlot);
+  revalidatePath("/", "layout");
+  return { ok: true };
 }
 
 async function run(fn: () => Promise<unknown>) {

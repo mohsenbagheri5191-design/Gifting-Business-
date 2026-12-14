@@ -7,8 +7,9 @@ import { useGiftBox } from "../gift-box/GiftBoxProvider";
 import { Stepper } from "./Stepper";
 import { CertificateCard } from "../CertificateCard";
 import { GiftBoxArt } from "../GiftBoxArt";
-import { boxColors, delivery, greetingIdeas, packaging, provinces, rules, type DeliveryId, type PackagingId } from "@/lib/config";
+import { boxColors, delivery, freeDeliveryZone, greetingIdeas, packaging, provinces, rules, type DeliveryId, type PackagingId } from "@/lib/config";
 import { formatDateTime, formatMoney } from "@/lib/format";
+import { deliveryFeeCents, isInFreeDeliveryZone } from "@/lib/pricing";
 import { isoDateInToronto, timeSlots, torontoToIso } from "@/lib/time";
 import { cn } from "@/lib/ui";
 
@@ -46,7 +47,7 @@ const initial: Form = {
   acceptTerms: false,
 };
 
-const KEY = "cadeau.checkout.v1";
+const KEY = "joyeu.checkout.v1";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[\d\s().-]{7,20}$/;
 const POSTAL_RE = /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/;
@@ -78,11 +79,12 @@ export function CheckoutClient({ paymentMode, cancelled }: { paymentMode: "strip
   const setShip = (k: keyof Form["shipping"], v: string) => setForm((f) => ({ ...f, shipping: { ...f.shipping, [k]: v } }));
 
   const deliveryId: DeliveryId = form.packaging === "ecert" ? "email" : form.deliveryMethod;
+  const postalCode = form.shipping.postalCode;
   const totals = useMemo(() => {
     const packagingFee = packaging[form.packaging].priceCents;
-    const deliveryFee = delivery[deliveryId].priceCents;
+    const deliveryFee = deliveryFeeCents(deliveryId, postalCode);
     return { packagingFee, deliveryFee, total: valueCents + packagingFee + deliveryFee };
-  }, [form.packaging, deliveryId, valueCents]);
+  }, [form.packaging, deliveryId, postalCode, valueCents]);
 
   function validate(s: number): string[] {
     const e: string[] = [];
@@ -341,7 +343,18 @@ export function CheckoutClient({ paymentMode, cancelled }: { paymentMode: "strip
                         >
                           <p className="font-semibold">{delivery[d].name}</p>
                           <p className="mt-1 text-xs text-muted">{delivery[d].eta}</p>
-                          <p className="mt-2 text-sm font-semibold">{delivery[d].priceCents ? formatMoney(delivery[d].priceCents) : "Free"}</p>
+                          <p className="mt-2 text-sm font-semibold">
+                            {deliveryFeeCents(d, postalCode) ? (
+                              <>
+                                {formatMoney(deliveryFeeCents(d, postalCode))}
+                                <span className="block text-xs font-normal text-muted">Free to {freeDeliveryZone.name} addresses</span>
+                              </>
+                            ) : d !== "pickup" && isInFreeDeliveryZone(postalCode) ? (
+                              `Free in ${freeDeliveryZone.name}`
+                            ) : (
+                              "Free"
+                            )}
+                          </p>
                         </button>
                       ))}
                     </div>
@@ -500,7 +513,7 @@ function Segmented({ value, onChange, options }: { value: string; onChange: (v: 
   return (
     <div className="inline-flex flex-wrap rounded-full border border-line bg-paper p-1">
       {options.map(([v, label]) => (
-        <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={value === v} className={cn("rounded-full px-5 py-2.5 text-sm font-semibold transition", value === v ? "bg-moss text-linen" : "text-ink-soft hover:text-ink")}>
+        <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={value === v} className={cn("rounded-full px-5 py-2.5 text-sm font-semibold transition", value === v ? "bg-moss text-on-moss" : "text-ink-soft hover:text-ink")}>
           {label}
         </button>
       ))}

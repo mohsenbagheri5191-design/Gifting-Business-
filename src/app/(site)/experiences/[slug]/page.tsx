@@ -69,7 +69,7 @@ export default async function ExperiencePage({ params }: Props) {
       q: "Can it be delivered?",
       a: (
         <p>
-          Yes — as an e-certificate by email (free, within minutes or at the time you choose) or as a gift box by same-day courier in Toronto, Canada Post Xpresspost, or pickup. See <Link href="/delivery">delivery</Link>.
+          Yes — as an e-certificate by email (free, within minutes or at the time you choose) or as a gift box by free same-day courier in Toronto, Canada Post Xpresspost, or pickup. See <Link href="/delivery">delivery</Link>.
         </p>
       ),
     },

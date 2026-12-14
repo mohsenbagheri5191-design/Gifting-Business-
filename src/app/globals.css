@@ -3,7 +3,7 @@
 /* Tenor Sans draws its figures with calligraphic, serif-like strokes. The display face borrows
    Figtree's plain figures instead (same font file as the text face, so nothing extra loads). */
 @font-face {
-  font-family: "Cadeau Figures";
+  font-family: "JOYEÛ Figures";
   font-style: normal;
   font-display: swap;
   font-weight: 300 900;
@@ -12,14 +12,16 @@
 }
 
 /* ------------------------------------------------------------------
-   Cadeau design tokens — calm, organic, high-end.
+   JOYEÛ design tokens — calm, organic, high-end.
    Linen & paper neutrals, moss & sage greens, a quiet terracotta accent.
+   These are the defaults: Admin → Appearance can override any of them (src/lib/theme.ts).
    Type: Tenor Sans (display — clean, classical proportions) with
    Figtree (text — simple, open and very legible).
    ------------------------------------------------------------------ */
 @theme {
   --color-linen: #f4efe6;
   --color-paper: #fbf8f2;
+  --color-field: #fffdf9;
   --color-sand: #ede5d7;
   --color-oat: #e6dac6;
   --color-line: #e2d9c9;
@@ -28,15 +30,18 @@
   --color-muted: #6c675c;
   --color-moss: #3f4a36;
   --color-moss-deep: #2e3728;
+  --color-on-moss: #f4efe6;
   --color-sage: #8c9a7e;
   --color-sage-mist: #e3e8da;
   --color-clay: #b8714b;
   --color-clay-deep: #96593a;
   --color-clay-mist: #f2e2d6;
+  --color-on-clay: #ffffff;
   --color-forest: #1e2620;
+  --color-on-forest: #f4efe6;
   --color-gold: #b8935a;
 
-  --font-display: "Cadeau Figures", "Tenor Sans", "Gill Sans", "Gill Sans MT", "Trebuchet MS", ui-sans-serif, sans-serif;
+  --font-display: "JOYEÛ Figures", "Tenor Sans", "Gill Sans", "Gill Sans MT", "Trebuchet MS", ui-sans-serif, sans-serif;
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
@@ -154,12 +159,12 @@
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .btn-primary {
     background: var(--color-moss);
-    color: var(--color-linen);
+    color: var(--color-on-moss);
   }
   .btn-primary:hover { background: var(--color-moss-deep); box-shadow: 0 10px 24px -14px rgb(46 55 40 / 0.7); }
   .btn-clay {
     background: var(--color-clay);
-    color: #fff;
+    color: var(--color-on-clay);
   }
   .btn-clay:hover { background: var(--color-clay-deep); }
   .btn-outline {
@@ -187,7 +192,7 @@
     padding: 0.75rem 1rem;
     border-radius: 0.95rem;
     border: 1px solid var(--color-line);
-    background: #fffdf9;
+    background: var(--color-field);
     color: var(--color-ink);
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;

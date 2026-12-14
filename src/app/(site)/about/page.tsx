@@ -50,7 +50,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-forest py-20 text-linen">
+      <section className="bg-forest py-20 text-on-forest">
         <div className="container-page grid gap-8 text-center sm:grid-cols-3">
           {[
             [String(experiences), "experiences, each tried by our team"],
@@ -58,8 +58,8 @@ export default async function AboutPage() {
             [String(rules.maxGiftItems), "ideas per gift — you pay for one"],
           ].map(([n, label]) => (
             <div key={label}>
-              <p className="font-display text-7xl text-linen">{n}</p>
-              <p className="mt-2 text-linen/70">{label}</p>
+              <p className="font-display text-7xl text-on-forest">{n}</p>
+              <p className="mt-2 text-on-forest/70">{label}</p>
             </div>
           ))}
         </div>

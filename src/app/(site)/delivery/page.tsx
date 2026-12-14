@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CreditCard, FileText, Mail, MapPin, Package, Truck } from "lucide-react";
 import { PageHero } from "@/components/sections";
-import { delivery, packaging, site } from "@/lib/config";
+import { delivery, freeDeliveryZone, site } from "@/lib/config";
 import { formatMoney } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Delivery & payment", description: "E-certificates in minutes, same-day courier in Toronto, Xpresspost across Canada, or studio pickup." };
+export const metadata: Metadata = { title: "Delivery & payment", description: "E-certificates in minutes, free same-day courier in Toronto, Xpresspost across Canada, or studio pickup." };
 
 const icons = { email: Mail, courier: Truck, post: Package, pickup: MapPin } as const;
 
@@ -22,14 +22,17 @@ export default function DeliveryPage() {
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-sage-mist text-moss">
                   <Icon className="h-5 w-5" strokeWidth={1.6} />
                 </span>
-                <span className="font-display text-3xl">{d.priceCents ? formatMoney(d.priceCents) : "Free"}</span>
+                <span className="text-right">
+                  <span className="block font-display text-3xl">{d.priceCents ? formatMoney(d.priceCents) : "Free"}</span>
+                  {d.needsAddress && d.priceCents > 0 && <span className="block text-sm font-semibold text-moss">Free in {freeDeliveryZone.name}</span>}
+                </span>
               </div>
               <h2 className="mt-6 text-3xl">{d.name}</h2>
               <p className="mt-2 font-semibold text-clay-deep">{d.eta}</p>
               <p className="mt-3 text-ink-soft">
                 {d.id === "email" && "The certificate is emailed with your personal message — to you or straight to them, right away or at the date and time you choose. You receive a copy the moment it's sent."}
-                {d.id === "courier" && `Your ${packaging.box.name.toLowerCase()} delivered by hand anywhere in Toronto (postal codes starting with M). Order before 2 pm for same-day delivery.`}
-                {d.id === "post" && "Tracked delivery anywhere in Canada. We hand-finish and ship your box within one business day and email you the tracking number."}
+                {d.id === "courier" && `Your gift box delivered by hand anywhere in Toronto (postal codes starting with M), free of charge. Order before 2 pm for same-day delivery.`}
+                {d.id === "post" && `Tracked delivery anywhere in Canada — free to ${freeDeliveryZone.name} addresses. We hand-finish and ship your box within one business day and email you the tracking number.`}
                 {d.id === "pickup" && `Collect your box from ${site.studio.name}, ${site.studio.address} — ${site.studio.hours}.`}
               </p>
             </div>

@@ -29,12 +29,12 @@ export default async function CorporatePage() {
   const categories = (await getCategories()).filter((c) => ["spa", "dining", "workshops", "tastings", "adventure", "getaways", "nights-out", "cooking"].includes(c.slug));
   return (
     <>
-      <section className="relative overflow-hidden bg-forest text-linen">
+      <section className="relative overflow-hidden bg-forest text-on-forest">
         <Img src={IMG.friendsDinner} alt="" priority className="absolute inset-0 h-full w-full object-cover opacity-30" sizes="100vw" />
         <div className="container-page relative py-24 sm:py-32">
           <p className="eyebrow !text-sage">Corporate gifts</p>
-          <h1 className="mt-4 max-w-3xl text-[2.8rem] leading-[1.03] text-linen sm:text-7xl">Gifts your team will actually remember</h1>
-          <p className="mt-5 max-w-xl text-lg text-linen/80">
+          <h1 className="mt-4 max-w-3xl text-[2.8rem] leading-[1.03] text-on-forest sm:text-7xl">Gifts your team will actually remember</h1>
+          <p className="mt-5 max-w-xl text-lg text-on-forest/80">
             Thank, reward and celebrate with experiences instead of things. Everyone chooses what they love — you get one simple order and one invoice.
           </p>
           <a href="#enquire" className="btn btn-light mt-8">
@@ -58,7 +58,7 @@ export default async function CorporatePage() {
       </section>
 
       <section className="container-page mt-24">
-        <SectionHeading eyebrow="When teams use Cadeau" title="For every reason to say thank you" />
+        <SectionHeading eyebrow="When teams use JOYEÛ" title="For every reason to say thank you" />
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {uses.map(([Icon, label]) => (
             <li key={label} className="flex items-center gap-4 rounded-[1.5rem] border border-line bg-paper p-5">

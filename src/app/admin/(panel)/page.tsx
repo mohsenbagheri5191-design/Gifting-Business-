@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { and, count, desc, eq, gt, sql } from "drizzle-orm";
+import { and, count, desc, eq, gt, inArray, sql } from "drizzle-orm";
 import { databaseUrl, getDb } from "@/lib/db";
 import * as s from "@/lib/db/schema";
-import { SAMPLE_REVIEW_EMAIL } from "@/lib/db/seed-data";
+import { SAMPLE_REVIEW_EMAILS } from "@/lib/db/seed-data";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { paymentMode } from "@/lib/payments";
 import { site } from "@/lib/config";
@@ -23,7 +23,7 @@ export default async function Dashboard() {
     db.select({ n: count() }).from(s.orders).where(and(eq(s.orders.status, "paid"), eq(s.orders.fulfillmentStatus, "to_pack"))),
     db.select({ n: count() }).from(s.leads).where(eq(s.leads.status, "new")),
     db.select({ n: count() }).from(s.reviews).where(eq(s.reviews.isPublished, false)),
-    db.select({ n: count() }).from(s.reviews).where(eq(s.reviews.authorEmail, SAMPLE_REVIEW_EMAIL)),
+    db.select({ n: count() }).from(s.reviews).where(inArray(s.reviews.authorEmail, SAMPLE_REVIEW_EMAILS)),
     db.select().from(s.orders).orderBy(desc(s.orders.createdAt)).limit(8),
   ]);
 

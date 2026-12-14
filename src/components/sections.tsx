@@ -76,10 +76,10 @@ export function Benefits({ dark = false }: { dark?: boolean }) {
   return (
     <ul className="grid gap-px overflow-hidden rounded-[2rem] sm:grid-cols-2 lg:grid-cols-4">
       {benefits.map((b) => (
-        <li key={b.title} className={cn("p-8", dark ? "bg-linen/[0.06]" : "bg-paper")}>
+        <li key={b.title} className={cn("p-8", dark ? "bg-on-forest/[0.06]" : "bg-paper")}>
           <b.icon className={cn("h-7 w-7", dark ? "text-sage" : "text-clay")} strokeWidth={1.4} />
-          <h3 className={cn("mt-6 text-[1.6rem]", dark && "text-linen")}>{b.title}</h3>
-          <p className={cn("mt-2 text-[0.95rem] leading-relaxed", dark ? "text-linen/70" : "text-ink-soft")}>{b.text}</p>
+          <h3 className={cn("mt-6 text-[1.6rem]", dark && "text-on-forest")}>{b.title}</h3>
+          <p className={cn("mt-2 text-[0.95rem] leading-relaxed", dark ? "text-on-forest/70" : "text-ink-soft")}>{b.text}</p>
         </li>
       ))}
     </ul>

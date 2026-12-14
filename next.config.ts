@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
+  // Logo uploads in Admin → Appearance go through a Server Action (files up to 1 MB plus form overhead).
+  experimental: {
+    serverActions: { bodySizeLimit: "2mb" },
+  },
   poweredByHeader: false,
 };
 

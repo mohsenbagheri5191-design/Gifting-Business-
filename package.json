@@ -1,8 +1,8 @@
 {
-  "name": "cadeau",
+  "name": "joyeu",
   "version": "0.1.0",
   "private": true,
-  "description": "Cadeau — experience gifts. Choose up to five experiences, pay only for the most expensive, and the recipient chooses with a 14-character code.",
+  "description": "JOYEÛ — experience gifts. Choose up to five experiences, pay only for the most expensive, and the recipient chooses with a 14-character code.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

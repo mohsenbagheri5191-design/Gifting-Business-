@@ -1,5 +1,5 @@
 /**
- * Central business configuration for Cadeau.
+ * Central business configuration for JOYEÛ.
  * Everything a non-developer is likely to change lives here (or in .env).
  * Values read by the browser must use NEXT_PUBLIC_* env vars.
  */
@@ -15,18 +15,18 @@ function detectSiteUrl(): string {
 }
 
 export const site = {
-  name: "Cadeau",
+  name: "JOYEÛ",
   tagline: "Experiences, beautifully given",
   description:
     "Experience gifts in Toronto. Choose up to five experiences, pay only for the most expensive, and let them choose the one they love.",
   url: detectSiteUrl().replace(/\/$/, ""),
   // TODO before launch: replace with your real contact details.
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "hello@cadeau.example",
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "hello@joyeu.example",
   supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE ?? "(416) 555-0199",
   supportHours: "Every day, 9 am – 8 pm ET",
-  corporateEmail: process.env.NEXT_PUBLIC_CORPORATE_EMAIL ?? "corporate@cadeau.example",
+  corporateEmail: process.env.NEXT_PUBLIC_CORPORATE_EMAIL ?? "corporate@joyeu.example",
   studio: {
-    name: "Cadeau Studio",
+    name: "JOYEÛ Studio",
     address: "Ossington Avenue, Toronto, ON",
     hours: "Tuesday – Sunday, 11 am – 7 pm",
   },
@@ -75,7 +75,7 @@ export const packaging: Record<PackagingId, { id: PackagingId; name: string; sho
   },
   box: {
     id: "box",
-    name: "Cadeau gift box",
+    name: "JOYEÛ gift box",
     short: "Delivery or pickup",
     priceCents: 1500,
     description:
@@ -95,10 +95,17 @@ export type BoxColorId = (typeof boxColors)[number]["id"];
 
 export const delivery: Record<DeliveryId, { id: DeliveryId; name: string; priceCents: number; eta: string; packaging: PackagingId; needsAddress: boolean }> = {
   email: { id: "email", name: "Email delivery", priceCents: 0, eta: "Within minutes, or at the time you choose", packaging: "ecert", needsAddress: false },
-  courier: { id: "courier", name: "Same-day courier (Toronto)", priceCents: 2000, eta: "Order by 2 pm for delivery today", packaging: "box", needsAddress: true },
+  courier: { id: "courier", name: "Same-day courier (Toronto)", priceCents: 0, eta: "Order by 2 pm for delivery today", packaging: "box", needsAddress: true },
   post: { id: "post", name: "Canada Post Xpresspost", priceCents: 1500, eta: "1–3 business days, anywhere in Canada", packaging: "box", needsAddress: true },
   pickup: { id: "pickup", name: "Pick up at our studio", priceCents: 0, eta: "Ready within 2 hours", packaging: "box", needsAddress: false },
 };
+
+/**
+ * Deliveries to addresses in these postal-code areas are free, whichever method is chosen.
+ * "M" is the City of Toronto. Add more first letters or first three characters to widen the zone
+ * (e.g. "L4" for York Region, "L5" for Mississauga).
+ */
+export const freeDeliveryZone = { name: "Toronto", postalPrefixes: ["M"] as readonly string[] };
 
 export const provinces = ["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"] as const;
 

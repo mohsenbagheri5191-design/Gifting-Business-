@@ -30,7 +30,7 @@ export function Tabs({ tabs, className }: { tabs: { id: string; label: string; c
               setActive(t.id);
               history.replaceState(null, "", `#${t.id}`);
             }}
-            className={cn("rounded-full px-6 py-3 text-[0.95rem] font-semibold transition", active === t.id ? "bg-moss text-linen" : "border border-line bg-paper text-ink-soft hover:border-sage")}
+            className={cn("rounded-full px-6 py-3 text-[0.95rem] font-semibold transition", active === t.id ? "bg-moss text-on-moss" : "border border-line bg-paper text-ink-soft hover:border-sage")}
           >
             {t.label}
           </button>
